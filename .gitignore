@@ -1,6 +1,7 @@
-# Private / internal Markdown docs (publish only README.md)
+# Private / internal Markdown docs (publish only README.md and presets/profiles.md)
 *.md
 !README.md
+!presets/profiles.md
 
 # Build directories & artifacts
 build/

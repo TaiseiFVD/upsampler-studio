@@ -136,13 +136,17 @@ headroom_db = 0.0
 
 全項目は同梱の [config.toml](./config.toml) を参照してください。
 
-## AI 向けプロファイル要約 JSON
+## AI 向けプロファイル要約 JSON と自動選定ワークフロー
 
-`--analyze-json` / `--analyze-save` は音声変換を行わず、過渡検出・音響動態・帯域特性を解析した軽量な要約 JSON を出力します。
-AI エージェントが曲やアルバムごとに適切な設定プロファイルを選ぶための入力として使えます。
+`--analyze-json` / `--analyze-save`（および GUI の「要約JSON一括出力」）は音声変換を行わず、過渡検出・音響動態・帯域特性を解析した軽量な要約 JSON（`<アルバム名>.upsampler.json` / `library_index.upsampler.json`）を出力します。
+
+同梱のプリセット群（`presets/*.toml`）と選定ルール [presets/profiles.md](./presets/profiles.md) を組み合わせることで、Antigravity やローカル AI エージェントに「ライブラリ全体からアルバムごとに最適なプロファイルを自動選定して一括変換する」運用を低トークンで行えます。
+
+1. **事前解析**: GUI の「要約JSON一括出力」（または CLI の `--analyze-save --skip-existing`）で各アルバムフォルダに要約 JSON を生成する。
+2. **AI へ一括指示**: Antigravity やローカル AI に [presets/profiles.md](./presets/profiles.md) を参照させ、各アルバムの `library_index.upsampler.json` に基づいて 5 種類の `presets/*.toml` から自動選定・一括変換させる（プロンプト例は [presets/profiles.md](./presets/profiles.md) 内に記載）。
 
 ```bash
-# 曲フォルダに <アルバム名>.upsampler.json を保存（既存はスキップ）
+# CLI で曲フォルダに <アルバム名>.upsampler.json を保存（既存はスキップ）
 upsampler "/music/Album" --analyze-save --skip-existing
 ```
 
