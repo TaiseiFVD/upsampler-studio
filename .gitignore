@@ -1,0 +1,29 @@
+# Private / internal Markdown docs (publish only README.md)
+*.md
+!README.md
+
+# Build directories & artifacts
+build/
+build-*/
+dist/
+*.AppImage
+
+# Python virtual environments & bytecode
+.build-venv/
+.build-venv-*/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Cached external binaries
+packaging/cache/
+
+# OS / Editor / temp files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.part
+*.upsampler.json

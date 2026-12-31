@@ -1,0 +1,11 @@
+# Normalize line endings across Linux and Windows
+* text=auto eol=lf
+
+*.png binary
+*.ico binary
+*.zip binary
+*.AppImage binary
+*.exe binary
+*.dll binary
+*.so binary
+*.so.* binary

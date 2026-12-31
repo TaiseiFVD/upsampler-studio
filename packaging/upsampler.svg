@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#172033"/>
+      <stop offset="100%" stop-color="#0b101b"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="44" fill="url(#bg)" stroke="#334155" stroke-width="6"/>
+  <path d="M 32 140 C 56 140, 62 118, 76 118 C 90 118, 96 164, 110 164 C 122 164, 124 44, 128 44 C 132 44, 134 164, 146 164 C 160 164, 166 118, 180 118 C 194 118, 200 140, 224 140"
+        fill="none" stroke="url(#wave)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="32" y1="184" x2="224" y2="184" stroke="#334155" stroke-width="3" stroke-dasharray="6 6"/>
+  <text x="128" y="218" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="bold" fill="#e2e8f0" letter-spacing="2">UPSAMPLER</text>
+</svg>

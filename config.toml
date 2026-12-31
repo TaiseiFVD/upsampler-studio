@@ -1,0 +1,43 @@
+[system]
+threads = 0                   # 0 = 全論理コアを自動使用 (FFTサイズはRAM予算非依存の決定論的Overlap-Saveで自動決定)
+
+[output]
+format = "flac"               # "flac" (既定・再生機互換性重視) / "wv" (WavPack・クリップ耐性/16x) / "wav" (3.8GiB超は自動RF64)
+bit_depth = 24                # int: 24 (既定) / 32, float (wv: 32, wav: 32 / 64)
+sample_format = "int"         # "int" (既定) または "float" (wv / wav のみ)
+flac_compression_level = 5    # FLAC圧縮レベル (0..8, 既定 5; 0=無圧縮, 8=最大圧縮; wv/wavでは無視)
+target_rate_44k = 176400      # 44.1kHz系の出力レート (88200 / 176400 [4倍既定] / 352800 / 705600)
+target_rate_48k = 192000      # 48kHz系の出力レート (96000 / 192000 [4倍既定] / 384000 / 768000)
+allow_downsample = false      # true で入力レート > ターゲットレート時の整数比PCMダウンサンプリングを許可 (例: 384->192kHz)
+dither = "none"               # "none" (最近接偶数丸め RNE) または "tpdf" (±1 LSB フラットTPDFディザ・整数出力のみ)
+
+[dsp]
+precision = "dd107"             # "double" (64-bit) / "dd107" (107-bit) / "fp128" (128-bit) / "fp256" (256-bit)
+filter_profile = "linear_sharp" # "linear_sharp" / "apodizing" / "adaptive" (トランジェント適応型デュアル線形位相FIR)
+adaptive_mode = "balanced"      # "balanced" (既定) / "conservative" / "sensitive" (filter_profile="adaptive"時)
+tap_length = 16384              # 入力レート換算タップ長 (既定 16384; 0 = 曲全体長・トラック別完全カバー R=n_in, 出力 2*L*n_in+1)
+stopband_db = 150.0             # ストップバンド減衰量 (60.0 .. 300.0 dB; adaptive時は下限150dBへクランプ)
+
+[dsp.adaptive]
+trans_rolloff = "nyquist_20k"   # "nyquist_20k" (既定: 0.5*fs対称+20kHz下限保証+p=0最適化) / "strict" (0.5*fs以上完全阻止)
+trans_passband_hz = 20000.0     # 過渡部フィルタ通過域上限の下限保証 (Hz; 0で比率0.340*fs固定)
+stat_poly_taps = 1025           # 定常部フィルタ入力換算タップ長 (既定 1025; 下限 2*N_poly_trans+1 に自動連動)
+trans_poly_taps = 0             # 過渡部フィルタ入力換算タップ長 (0 = 自動算出)
+pre_attack_ms = 2.5             # プリリンギング抑制用 非因果プレアタック時間 (ms)
+release_ms = 12.0               # アタック後リリース時間 (ms)
+smooth_hz = 100.0               # ブレンド係数 alpha 平滑化帯域 (Hz)
+multiband = false               # 2帯域 PR クロスオーバーによる帯域独立 alpha ブレンド (オプトイン)
+crossover_hz = 2000.0           # multiband = true 時のクロスオーバー周波数 (Hz)
+
+[dsd]
+gain_db = 6.0                 # DSD -> PCM 基準レベル補正 (+6.0dB)
+lowpass_hz = 40000.0          # DSD高域ノイズ除去: ストップバンド開始周波数 (40kHz)
+transition_hz = 4000.0        # 通過帯域端(= lowpass_hz - transition_hz)からの遷移幅
+
+[album]
+gapless = true                # トラック境界の連続畳み込み
+normalize_peaks = true        # アルバム単位のインターサンプルピーク統一
+pass1_mode = "exact"          # "exact" (既定: Pass 1も内部精度Tで完全一致計測) / "fast_double" (Pass 1のみFP64高速計測+10^-9ガード)
+target_peak_dbfs = -0.1       # 最大ピーク天井 (<= 0.0 dBFS)
+headroom_db = 0.0             # 正規化後に一律追加適用する固定ヘッドルーム減衰量 (<= 0.0 dB, 例: -3.0 / -6.0)
+copy_artwork_files = true     # folder.jpg / cover.jpg 等のコピー

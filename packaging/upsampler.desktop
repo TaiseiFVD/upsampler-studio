@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=upsampler Studio
+GenericName=Hi-Res Audio Upsampler
+Comment=64/107/128/256-bit Linear-Phase Sinc Audio Upsampler & DSD-to-PCM Converter
+Exec=upsampler-gui
+Icon=upsampler
+Terminal=false
+Categories=AudioVideo;Audio;AudioVideoEditing;
+StartupWMClass=upsampler-gui

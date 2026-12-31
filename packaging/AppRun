@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+HERE="$(dirname "$(readlink -f "$0")")"
+export APPDIR="$HERE"
+export PATH="$HERE/usr/bin:$PATH"
+export LD_LIBRARY_PATH="$HERE/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+
+if [ "${1:-}" = "--cli" ]; then
+    shift
+    exec "$HERE/usr/bin/upsampler" "$@"
+elif [ "${1:-}" = "--tests" ]; then
+    shift
+    exec "$HERE/usr/bin/upsampler_tests" "$@"
+fi
+
+exec "$HERE/usr/bin/upsampler-gui/upsampler-gui" "$@"

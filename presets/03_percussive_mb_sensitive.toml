@@ -1,0 +1,46 @@
+# 用途: 打楽器・撥弦・アタック分離重視 (adaptive sensitive + multiband)
+# 適用目安: strong_events_per_min >= 5.0、または crest_factor_db >= 12.0 でアタックのキレと帯域分離を優先したい音源
+
+[system]
+threads = 0
+
+[output]
+format = "flac"
+bit_depth = 24
+sample_format = "int"
+flac_compression_level = 5
+target_rate_44k = 176400
+target_rate_48k = 192000
+allow_downsample = true
+dither = "none"
+
+[dsp]
+precision = "dd107"
+filter_profile = "adaptive"
+adaptive_mode = "sensitive"
+tap_length = 16384
+stopband_db = 150.0
+
+[dsp.adaptive]
+trans_rolloff = "nyquist_20k"
+trans_passband_hz = 20000.0
+stat_poly_taps = 2049
+trans_poly_taps = 0
+pre_attack_ms = 3.0
+release_ms = 10.0
+smooth_hz = 120.0
+multiband = true
+crossover_hz = 2000.0
+
+[dsd]
+gain_db = 6.0
+lowpass_hz = 40000.0
+transition_hz = 4000.0
+
+[album]
+gapless = true
+normalize_peaks = true
+pass1_mode = "exact"
+target_peak_dbfs = -0.1
+headroom_db = 0.0
+copy_artwork_files = true
